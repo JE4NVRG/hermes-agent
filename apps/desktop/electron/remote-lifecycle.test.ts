@@ -292,7 +292,7 @@ test('readRemoteInstallId reports no id rather than a bad one', async () => {
 test('listRemoteHermesProfiles inventories Mini-style profile dirs without spawning a dashboard', async () => {
   const ssh = fakeSsh([
     [/HERMES_HOME/, '/Users/zillajr/.hermes\n'],
-    [/ls -1/, 'bob\ndixie\ngoose\nrambo\nbob.rollback-old\n']
+    [/python3 - /, 'bob\ndixie\ngoose\nrambo\nbob.rollback-old\n']
   ])
 
   assert.deepEqual(await listRemoteHermesProfiles(ssh), ['default', 'bob', 'dixie', 'goose', 'rambo'])
